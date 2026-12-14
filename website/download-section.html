@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal AI Trader — Android App Download</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-void: #05080f;
+      --bg-surface: #0c1322;
+      --bg-card: #111b2e;
+      --border-subtle: rgba(245, 196, 81, 0.22);
+      --border-blue: rgba(56, 189, 248, 0.25);
+      --gold: #f5c451;
+      --gold-deep: #d49b24;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(245, 196, 81, 0.14), transparent 45%),
+        var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.65;
+    }
+
+    .download-section {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(145deg, rgba(17, 27, 46, 0.96), rgba(9, 14, 26, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+
+    .app-logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #020913;
+      border: 1.5px solid rgba(245, 196, 81, 0.45);
+      box-shadow: 0 10px 30px rgba(245, 196, 81, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-titles {
+      text-align: right;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-blue);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 10%, var(--gold) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .urdu-headline {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 2.1;
+    }
+
+    .urdu-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .meta-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .meta-card {
+      background: rgba(5, 8, 15, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-download-apk {
+      flex: 1 1 260px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: #05080f;
+      font-weight: 800;
+      font-size: 1.12rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(245, 196, 81, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-download-apk:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(245, 196, 81, 0.38);
+    }
+
+    .btn-download-apk.unconfigured {
+      background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--blue);
+      border: 1px solid var(--border-blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .security-status {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .status-dot.verified {
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.65);
+    }
+
+    .right-panel {
+      background: rgba(5, 8, 15, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .feature-check {
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .link-manager {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 18px;
+      display: none;
+    }
+
+    .link-manager.open {
+      display: block;
+    }
+
+    .link-manager h3 {
+      font-size: 0.96rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0b1220;
+      color: #ffffff;
+      font-size: 0.9rem;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .manager-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-save {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--blue);
+      color: #05080f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      min-height: 20px;
+    }
+
+    .feedback-msg.error { color: var(--red); }
+    .feedback-msg.success { color: var(--green); }
+
+    @media (max-width: 860px) {
+      .download-section {
+        padding: 24px 18px;
+        border-radius: 22px;
+      }
+
+      .download-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .brand-row {
+        justify-content: flex-start;
+      }
+
+      .meta-pills {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-download-apk,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="download-section" aria-labelledby="app-download-heading">
+    <div class="download-grid">
+      <div>
+        <div class="brand-row">
+          <div class="brand-titles">
+            <span class="brand-badge">Android App • HTTPS Verified</span>
+            <h1 id="app-download-heading" class="app-title">Bilal AI Trader</h1>
+          </div>
+          <!--
+            اگر آپ اپنی ویب سائٹ پر ایپ کا اصل PNG لوگو لگانا چاہیں تو
+            app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png کاپی کر کے نیچے SVG کی جگہ <img src="/assets/bilal-ai-trader.png" alt="Bilal AI Trader Logo" width="78" height="78"> لگا دیں۔
+          -->
+          <div class="app-logo-wrap" aria-label="Bilal AI Trader Logo">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bilal AI Trader Emblem">
+              <defs>
+                <linearGradient id="goldGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFE082" />
+                  <stop offset="1" stop-color="#D49B24" />
+                </linearGradient>
+                <linearGradient id="blueGrad" x1="16" y1="50" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0EA5E9" />
+                  <stop offset="1" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="56" height="56" rx="14" stroke="url(#goldGrad)" stroke-width="2.5" fill="#06101F" />
+              <path d="M16 42V28M26 42V22M36 42V26M46 42V17" stroke="url(#blueGrad)" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M14 35L25 24L35 29L48 16" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M41 16H48V23" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="urdu-headline">
+          لائیو فاریکس مارکیٹ تجزیہ، AI سگنلز اور اردو وائس اسسٹنٹ اب آپ کے اینڈرائیڈ فون میں
+        </p>
+        <p class="urdu-desc">
+          XAU/USD، EUR/USD، GBP/USD اور BTC/USD کے لیے ریئل ٹائم چارٹس، ٹیکنیکل انڈیکیٹرز اور محفوظ بروکر کنکشن کے ساتھ پروفیشنل ٹریڈنگ معاون۔
+        </p>
+
+        <div class="meta-pills">
+          <div class="meta-card">
+            <span class="meta-label">ورژن (Version)</span>
+            <span id="display-version" class="meta-value">v1.0</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">فائل سائز (Size)</span>
+            <span id="display-size" class="meta-value">Set HTTPS Link</span>
+          </div>
+          <div class="meta-card">
+            <span class="meta-label">مطلوبہ Android</span>
+            <span class="meta-value">Android 7.0+</span>
+          </div>
+        </div>
+
+        <div class="cta-actions">
+          <a
+            id="download-apk-btn"
+            class="btn-download-apk unconfigured"
+            href="#configure-link"
+            rel="noopener noreferrer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="download-btn-label">Download APK</span>
+          </a>
+
+          <button id="toggle-link-editor-btn" type="button" class="btn-secondary">
+            ڈاؤن لوڈ لنک تبدیل کریں
+          </button>
+        </div>
+
+        <div class="security-status">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">محفوظ HTTPS APK لنک سیٹ کریں تاکہ بٹن سے اصل APK فائل ڈاؤن لوڈ ہو۔</span>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <ul class="feature-list">
+          <li><span class="feature-check">✓</span><span>بڑا BUY / SELL / WAIT لائیو سگنل کارڈ بمعہ انٹری، SL اور TP</span></li>
+          <li><span class="feature-check">✓</span><span>پاکستانی اردو خاتون AI وائس اسسٹنٹ اور سوال و جواب</span></li>
+          <li><span class="feature-check">✓</span><span>انٹرایکٹو کینڈل اسٹک چارٹ (EMA 20/50/200، RSI، MACD)</span></li>
+          <li><span class="feature-check">✓</span><span>محفوظ OANDA / Deriv / MT5 HTTPS برج سپورٹ</span></li>
+          <li><span class="feature-check">✓</span><span>صرف تصدیق شدہ HTTPS لنک سے ڈائریکٹ APK ڈاؤن لوڈ</span></li>
+        </ul>
+
+        <div id="link-manager" class="link-manager">
+          <h3>APK ڈاؤن لوڈ لنک سیٹنگز (HTTPS Only)</h3>
+          <div class="field-group">
+            <label for="apk-url-input">اصل APK فائل کا HTTPS لنک</label>
+            <input
+              id="apk-url-input"
+              type="url"
+              placeholder="https://yourdomain.com/downloads/Bilal-AI-Trader-v1.0.apk"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="inline-fields">
+            <div class="field-group">
+              <label for="apk-version-input">ایپ ورژن</label>
+              <input id="apk-version-input" type="text" placeholder="v1.0" />
+            </div>
+            <div class="field-group">
+              <label for="apk-size-input">فائل سائز (مثال: 24.8 MB)</label>
+              <input id="apk-size-input" type="text" placeholder="Auto / 24.8 MB" />
+            </div>
+          </div>
+
+          <div class="manager-buttons">
+            <button id="save-link-btn" type="button" class="btn-save">محفوظ کریں اور جوڑیں</button>
+            <button id="reset-link-btn" type="button" class="btn-reset">ری سیٹ</button>
+          </div>
+          <div id="manager-feedback" class="feedback-msg" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /**
+     * اپنی ویب سائٹ پر مستقل لنک لگانے کے لیے DEFAULT_CONFIG.apkUrl میں
+     * اپنے سرور / Firebase Hosting / GitHub Releases پر اپ لوڈ کی گئی APK کا اصل HTTPS لنک درج کریں۔
+     */
+    const DEFAULT_CONFIG = {
+      apkUrl: "", // مثال: "https://yourdomain.com/downloads/Bilal-AI-Trader-v1.0.apk"
+      version: "v1.0",
+      fileSize: "APK Size"
+    };
+
+    const STORAGE_KEY = "bilal_ai_trader_apk_config_v1";
+
+    const downloadBtn = document.getElementById("download-apk-btn");
+    const downloadBtnLabel = document.getElementById("download-btn-label");
+    const displayVersion = document.getElementById("display-version");
+    const displaySize = document.getElementById("display-size");
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const linkManager = document.getElementById("link-manager");
+    const toggleEditorBtn = document.getElementById("toggle-link-editor-btn");
+    const urlInput = document.getElementById("apk-url-input");
+    const versionInput = document.getElementById("apk-version-input");
+    const sizeInput = document.getElementById("apk-size-input");
+    const saveLinkBtn = document.getElementById("save-link-btn");
+    const resetLinkBtn = document.getElementById("reset-link-btn");
+    const feedbackEl = document.getElementById("manager-feedback");
+
+    function isValidHttpsApkUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== "string") return false;
+      try {
+        const parsed = new URL(rawUrl.trim());
+        return parsed.protocol === "https:" && Boolean(parsed.hostname);
+      } catch {
+        return false;
+      }
+    }
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            apkUrl: typeof parsed.apkUrl === "string" ? parsed.apkUrl : DEFAULT_CONFIG.apkUrl,
+            version: typeof parsed.version === "string" && parsed.version.trim() ? parsed.version.trim() : DEFAULT_CONFIG.version,
+            fileSize: typeof parsed.fileSize === "string" && parsed.fileSize.trim() ? parsed.fileSize.trim() : DEFAULT_CONFIG.fileSize
+          };
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      return { ...DEFAULT_CONFIG };
+    }
+
+    function formatBytes(bytes) {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+    }
+
+    async function probeRemoteApkSize(apkUrl) {
+      try {
+        const response = await fetch(apkUrl, { method: "HEAD" });
+        if (!response.ok) return;
+        const lenHeader = response.headers.get("content-length");
+        const bytes = lenHeader ? parseInt(lenHeader, 10) : 0;
+        const formatted = formatBytes(bytes);
+        if (formatted) {
+          displaySize.textContent = formatted;
+          sizeInput.value = formatted;
+        }
+      } catch {
+        // Cross-origin servers without CORS headers keep manually entered size
+      }
+    }
+
+    function applyConfig(config) {
+      displayVersion.textContent = config.version || "v1.0";
+      displaySize.textContent = config.fileSize || "APK Size";
+      urlInput.value = config.apkUrl || "";
+      versionInput.value = config.version || "v1.0";
+      sizeInput.value = config.fileSize === "APK Size" ? "" : (config.fileSize || "");
+
+      if (isValidHttpsApkUrl(config.apkUrl)) {
+        const safeUrl = new URL(config.apkUrl.trim()).toString();
+        const safeVer = (config.version || "v1.0").replace(/[^a-zA-Z0-9._-]/g, "");
+        downloadBtn.href = safeUrl;
+        downloadBtn.setAttribute("download", `Bilal-AI-Trader-${safeVer}.apk`);
+        downloadBtn.classList.remove("unconfigured");
+        downloadBtnLabel.textContent = `Download APK (${config.version})`;
+        statusDot.classList.add("verified");
+        statusText.textContent = `محفوظ HTTPS لنک منسلک ہے: ${new URL(safeUrl).hostname}`;
+        probeRemoteApkSize(safeUrl);
+      } else {
+        downloadBtn.href = "#configure-link";
+        downloadBtn.removeAttribute("download");
+        downloadBtn.classList.add("unconfigured");
+        downloadBtnLabel.textContent = "Download APK (لنک سیٹ کریں)";
+        statusDot.classList.remove("verified");
+        statusText.textContent = "اصل APK ڈاؤن لوڈ کے لیے محفوظ HTTPS لنک درج کریں۔";
+      }
+    }
+
+    toggleEditorBtn.addEventListener("click", () => {
+      linkManager.classList.toggle("open");
+      feedbackEl.textContent = "";
+    });
+
+    downloadBtn.addEventListener("click", (event) => {
+      const current = loadConfig();
+      if (!isValidHttpsApkUrl(current.apkUrl)) {
+        event.preventDefault();
+        linkManager.classList.add("open");
+        feedbackEl.className = "feedback-msg error";
+        feedbackEl.textContent = "براہ کرم پہلے اپنی اپ لوڈ کردہ APK فائل کا محفوظ HTTPS لنک درج کریں۔";
+        urlInput.focus();
+      }
+    });
+
+    saveLinkBtn.addEventListener("click", () => {
+      const rawUrl = urlInput.value.trim();
+      if (!isValidHttpsApkUrl(rawUrl)) {
+        feedbackEl.className = "feedback-msg error";
+        feedbackEl.textContent = "صرف محفوظ https:// سے شروع ہونے والا درست APK لنک قبول کیا جاتا ہے۔";
+        return;
+      }
+
+      const updated = {
+        apkUrl: new URL(rawUrl).toString(),
+        version: versionInput.value.trim() || "v1.0",
+        fileSize: sizeInput.value.trim() || "HTTPS Verified"
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Non-fatal if browser blocks localStorage
+      }
+
+      applyConfig(updated);
+      feedbackEl.className = "feedback-msg success";
+      feedbackEl.textContent = "ڈاؤن لوڈ لنک محفوظ ہو گیا! اب Download APK بٹن پر کلک کر کے ٹیسٹ کریں۔";
+    });
+
+    resetLinkBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+      applyConfig({ ...DEFAULT_CONFIG });
+      feedbackEl.className = "feedback-msg success";
+      feedbackEl.textContent = "لنک ڈیفالٹ سیٹنگز پر ری سیٹ کر دیا گیا ہے۔";
+    });
+
+    applyConfig(loadConfig());
+  </script>
+</body>
+</html>

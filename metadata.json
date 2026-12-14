@@ -1,0 +1,8 @@
+{
+  "name": "Bilal AI Trader",
+  "description": "AI-powered Forex trading signal dashboard with live market data, interactive candlestick charts, technical indicators, broker connections, and a Pakistani Urdu female voice assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

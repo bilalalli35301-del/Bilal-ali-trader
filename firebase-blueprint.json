@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "TradingSignal": {
+      "title": "TradingSignal",
+      "description": "AI-analyzed Forex/Crypto trading signal with technical levels, explanation, Urdu summary, and verifiable outcome.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "pair": { "type": "string", "description": "Trading pair symbol such as XAU/USD or EUR/USD." },
+        "timeframe": { "type": "string", "description": "Chart timeframe (1m, 5m, 15m, 30m, 1h, 4h, 1d)." },
+        "direction": { "type": "string", "enum": ["BUY", "SELL", "WAIT"], "description": "Confirmed signal direction." },
+        "marketPrice": { "type": "number", "description": "Live market price at signal generation." },
+        "entryPrice": { "type": "number", "description": "Calculated entry level." },
+        "stopLoss": { "type": "number", "description": "Calculated stop loss level." },
+        "takeProfit": { "type": "number", "description": "Calculated take profit level." },
+        "riskRewardRatio": { "type": "number", "description": "Risk to reward multiple." },
+        "confidenceScore": { "type": "integer", "description": "Technical confluence score 0-100 (not a guarantee)." },
+        "analysisMode": { "type": "string", "enum": ["CONSERVATIVE", "BALANCED", "ADVANCED"], "description": "AI analysis sensitivity mode." },
+        "candlestickPattern": { "type": "string", "description": "Detected candlestick pattern." },
+        "trendDirection": { "type": "string", "enum": ["BULLISH", "BEARISH", "SIDEWAYS"], "description": "Detected market trend." },
+        "reasonSummary": { "type": "string", "description": "Primary technical reason for signal." },
+        "urduSummary": { "type": "string", "description": "Simple Pakistani Urdu summary for female voice announcement." },
+        "whySelected": { "type": "string", "description": "Detailed rationale for BUY/SELL/WAIT selection." },
+        "supportingIndicators": { "type": "array", "description": "Up to 10 supporting indicator observations." },
+        "entryRationale": { "type": "string", "description": "Where and why entry is placed." },
+        "slRationale": { "type": "string", "description": "Why stop loss is placed at this level." },
+        "tpRationale": { "type": "string", "description": "Why take profit is placed at this level." },
+        "invalidationConditions": { "type": "string", "description": "What invalidates this signal setup." },
+        "outcome": { "type": "string", "enum": ["PENDING", "TP_HIT", "SL_HIT", "NO_TRADE", "EXPIRED"], "description": "Verified signal outcome." },
+        "verifiedPnlPips": { "type": "number", "description": "Verified profit/loss in pips or points if resolved." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId", "pair", "timeframe", "direction", "marketPrice", "entryPrice",
+        "stopLoss", "takeProfit", "riskRewardRatio", "confidenceScore", "analysisMode",
+        "candlestickPattern", "trendDirection", "reasonSummary", "urduSummary",
+        "whySelected", "supportingIndicators", "entryRationale", "slRationale",
+        "tpRationale", "invalidationConditions", "outcome", "verifiedPnlPips",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BrokerConnection": {
+      "title": "BrokerConnection",
+      "description": "Non-secret broker connection metadata. Credentials remain encrypted on device via Android Keystore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "brokerId": { "type": "string", "enum": ["OANDA", "DERIV", "MT5_BRIDGE", "MARKET_FEED_ONLY"], "description": "Broker identifier." },
+        "brokerName": { "type": "string", "description": "Human-readable broker name." },
+        "environment": { "type": "string", "enum": ["PRACTICE", "LIVE", "MARKET_ONLY"], "description": "Broker account environment." },
+        "maskedAccountId": { "type": "string", "description": "Masked account identifier (never plaintext secret)." },
+        "bridgeEndpointHost": { "type": "string", "description": "Validated HTTPS host for broker or MT5 bridge." },
+        "connectionStatus": { "type": "string", "enum": ["CONNECTED", "DISCONNECTED", "ERROR"], "description": "Current connection state." },
+        "supportedSymbols": { "type": "array", "description": "Supported symbols provided by broker (max 30)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "brokerId", "brokerName", "environment", "maskedAccountId",
+        "connectionStatus", "supportedSymbols", "createdAt", "updatedAt"
+      ]
+    },
+    "TradingPreferences": {
+      "title": "TradingPreferences",
+      "description": "User AI mode, risk limits, and Urdu voice settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "analysisMode": { "type": "string", "enum": ["CONSERVATIVE", "BALANCED", "ADVANCED"], "description": "AI analysis strictness mode." },
+        "minConfidenceThreshold": { "type": "integer", "description": "Minimum confidence threshold 30-95." },
+        "maxDailyLossUsd": { "type": "number", "description": "Maximum daily loss safety limit in USD." },
+        "autoTradeAuthorized": { "type": "boolean", "description": "Explicit auto-trade authorization flag (false by default)." },
+        "voiceEnabled": { "type": "boolean", "description": "Enable Urdu female voice assistant." },
+        "voiceSpeed": { "type": "number", "description": "TTS speaking speed multiplier." },
+        "voiceVolume": { "type": "number", "description": "TTS volume 0.0 to 1.0." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "analysisMode", "minConfidenceThreshold", "maxDailyLossUsd",
+        "autoTradeAuthorized", "voiceEnabled", "voiceSpeed", "voiceVolume",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/TradingSignal" },
+      "description": "User-scoped trading signal history and verified outcomes."
+    },
+    "/users/{userId}/brokerConnections/{connectionId}": {
+      "schema": { "$ref": "#/entities/BrokerConnection" },
+      "description": "User-scoped non-secret broker account connection metadata."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/TradingPreferences" },
+      "description": "User-scoped AI analysis, risk safety, and voice assistant preferences."
+    }
+  }
+}

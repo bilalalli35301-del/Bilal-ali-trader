@@ -1,0 +1,185 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidSignal(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.pair is string && data.pair.size() >= 3 && data.pair.size() <= 24 &&
+             data.timeframe is string && data.timeframe in ['1m', '5m', '15m', '30m', '1h', '4h', '1d'] &&
+             data.direction is string && data.direction in ['BUY', 'SELL', 'WAIT'] &&
+             data.marketPrice is number && data.marketPrice > 0 &&
+             data.entryPrice is number && data.entryPrice >= 0 &&
+             data.stopLoss is number && data.stopLoss >= 0 &&
+             data.takeProfit is number && data.takeProfit >= 0 &&
+             data.riskRewardRatio is number && data.riskRewardRatio >= 0 && data.riskRewardRatio <= 100 &&
+             data.confidenceScore is int && data.confidenceScore >= 0 && data.confidenceScore <= 100 &&
+             data.analysisMode is string && data.analysisMode in ['CONSERVATIVE', 'BALANCED', 'ADVANCED'] &&
+             data.candlestickPattern is string && data.candlestickPattern.size() >= 1 && data.candlestickPattern.size() <= 120 &&
+             data.trendDirection is string && data.trendDirection in ['BULLISH', 'BEARISH', 'SIDEWAYS'] &&
+             data.reasonSummary is string && data.reasonSummary.size() >= 1 && data.reasonSummary.size() <= 1500 &&
+             data.urduSummary is string && data.urduSummary.size() >= 1 && data.urduSummary.size() <= 2500 &&
+             data.whySelected is string && data.whySelected.size() >= 1 && data.whySelected.size() <= 2000 &&
+             data.supportingIndicators is list && data.supportingIndicators.size() <= 10 &&
+             (data.supportingIndicators.size() == 0 || data.supportingIndicators[0] is string) &&
+             data.entryRationale is string && data.entryRationale.size() >= 1 && data.entryRationale.size() <= 1000 &&
+             data.slRationale is string && data.slRationale.size() >= 1 && data.slRationale.size() <= 1000 &&
+             data.tpRationale is string && data.tpRationale.size() >= 1 && data.tpRationale.size() <= 1000 &&
+             data.invalidationConditions is string && data.invalidationConditions.size() >= 1 && data.invalidationConditions.size() <= 1000 &&
+             data.outcome is string && data.outcome in ['PENDING', 'TP_HIT', 'SL_HIT', 'NO_TRADE', 'EXPIRED'] &&
+             data.verifiedPnlPips is number && data.verifiedPnlPips >= -1000000 && data.verifiedPnlPips <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidBrokerConnection(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.brokerId is string && data.brokerId in ['OANDA', 'DERIV', 'MT5_BRIDGE', 'MARKET_FEED_ONLY'] &&
+             data.brokerName is string && data.brokerName.size() >= 1 && data.brokerName.size() <= 80 &&
+             data.environment is string && data.environment in ['PRACTICE', 'LIVE', 'MARKET_ONLY'] &&
+             data.maskedAccountId is string && data.maskedAccountId.size() >= 1 && data.maskedAccountId.size() <= 40 &&
+             (!('bridgeEndpointHost' in data) || (data.bridgeEndpointHost is string && data.bridgeEndpointHost.size() <= 120)) &&
+             data.connectionStatus is string && data.connectionStatus in ['CONNECTED', 'DISCONNECTED', 'ERROR'] &&
+             data.supportedSymbols is list && data.supportedSymbols.size() <= 30 &&
+             (data.supportedSymbols.size() == 0 || data.supportedSymbols[0] is string) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTradingPreferences(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.analysisMode is string && data.analysisMode in ['CONSERVATIVE', 'BALANCED', 'ADVANCED'] &&
+             data.minConfidenceThreshold is int && data.minConfidenceThreshold >= 30 && data.minConfidenceThreshold <= 95 &&
+             data.maxDailyLossUsd is number && data.maxDailyLossUsd >= 10 && data.maxDailyLossUsd <= 1000000 &&
+             data.autoTradeAuthorized is bool &&
+             data.voiceEnabled is bool &&
+             data.voiceSpeed is number && data.voiceSpeed >= 0.5 && data.voiceSpeed <= 2.0 &&
+             data.voiceVolume is number && data.voiceVolume >= 0.0 && data.voiceVolume <= 1.0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/signals/{signalId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(signalId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(signalId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'pair', 'timeframe', 'direction', 'marketPrice', 'entryPrice',
+                         'stopLoss', 'takeProfit', 'riskRewardRatio', 'confidenceScore', 'analysisMode',
+                         'candlestickPattern', 'trendDirection', 'reasonSummary', 'urduSummary',
+                         'whySelected', 'supportingIndicators', 'entryRationale', 'slRationale',
+                         'tpRationale', 'invalidationConditions', 'outcome', 'verifiedPnlPips',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'pair', 'timeframe', 'direction', 'marketPrice', 'entryPrice',
+                         'stopLoss', 'takeProfit', 'riskRewardRatio', 'confidenceScore', 'analysisMode',
+                         'candlestickPattern', 'trendDirection', 'reasonSummary', 'urduSummary',
+                         'whySelected', 'supportingIndicators', 'entryRationale', 'slRationale',
+                         'tpRationale', 'invalidationConditions', 'outcome', 'verifiedPnlPips',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSignal(incoming(), userId);
+
+      // Terminal State Locking: only PENDING signals can have outcome/pnl updated
+      allow update: if isOwner(userId) &&
+                       isValidId(signalId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       existing().outcome == 'PENDING' &&
+                       isValidSignal(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['outcome', 'verifiedPnlPips', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(signalId);
+    }
+
+    match /users/{userId}/brokerConnections/{connectionId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(connectionId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(connectionId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'brokerId', 'brokerName', 'environment', 'maskedAccountId',
+                         'connectionStatus', 'supportedSymbols', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'brokerId', 'brokerName', 'environment', 'maskedAccountId',
+                         'bridgeEndpointHost', 'connectionStatus', 'supportedSymbols', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBrokerConnection(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(connectionId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidBrokerConnection(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'brokerId', 'brokerName', 'environment', 'maskedAccountId',
+                         'bridgeEndpointHost', 'connectionStatus', 'supportedSymbols', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(connectionId);
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(settingId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(settingId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'analysisMode', 'minConfidenceThreshold', 'maxDailyLossUsd',
+                         'autoTradeAuthorized', 'voiceEnabled', 'voiceSpeed', 'voiceVolume',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'analysisMode', 'minConfidenceThreshold', 'maxDailyLossUsd',
+                         'autoTradeAuthorized', 'voiceEnabled', 'voiceSpeed', 'voiceVolume',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTradingPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(settingId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTradingPreferences(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'analysisMode', 'minConfidenceThreshold', 'maxDailyLossUsd',
+                         'autoTradeAuthorized', 'voiceEnabled', 'voiceSpeed', 'voiceVolume',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(settingId);
+    }
+  }
+}
